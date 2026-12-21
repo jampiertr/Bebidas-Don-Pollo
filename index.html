@@ -3,157 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control de Bebidas</title>
+  <title>Control de Bebidas — Bebidas Don Pollo</title>
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --card-2: #162032; --text: #f8fafc;
-      --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b;
-      --bad: #ef4444; --border: #334155;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
     header {
-      position: sticky; top: 0; z-index: 10; background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
-      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    header p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
-    .toolbar { display: flex; gap: 8px; padding: 12px 16px 0; flex-wrap: wrap; }
-    input, select, button {
-      border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); padding: 10px 12px; font-size: 0.95rem;
-    }
-    input, select { flex: 1; min-width: 120px; }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); color: #0f172a; border: none; }
-    button.success { background: var(--ok); color: #052e16; border: none; }
-    button.danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: #7f1d1d; }
-    .container { padding: 12px 16px; }
-    .item {
+      position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid var(--line);
+    }
+    header h1 { margin: 0; font-size: 1.1rem; }
+    header p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    main { max-width: 640px; margin: 0 auto; padding: 14px 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .kpi strong { font-size: 1.25rem; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select, button {
+      border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); padding: 10px 12px; font-size: 0.92rem;
+    }
+    input, select { flex: 1; min-width: 130px; }
+    button { cursor: pointer; font-weight: 700; }
+    button.ok { background: var(--ok); color: #052e16; border: none; }
+    button.accent { background: var(--accent); color: #082f49; border: none; }
+    button.danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: #7f1d1d; }
+    .card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
       padding: 12px; margin-bottom: 10px;
     }
-    .item-name { font-weight: 700; font-size: 0.98rem; }
-    .item-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .stock-badge {
-      min-width: 54px; text-align: center; padding: 6px 10px;
-      border-radius: 999px; font-weight: 800; font-size: 0.95rem;
-    }
-    .s-bad { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-    .s-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-    .s-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-    .controls { display: flex; gap: 6px; align-items: center; }
-    .btn-mini { padding: 8px 12px; font-size: 1rem; border-radius: 8px; }
-    .form-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; display: grid; gap: 10px;
-    }
+    .card-title { font-weight: 700; }
+    .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .controls { display: flex; align-items: center; gap: 6px; }
+    .badge { min-width: 46px; text-align: center; padding: 5px 9px; border-radius: 999px; font-weight: 800; }
+    .b-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .b-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .b-bad { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+    label { display: grid; gap: 5px; font-size: 0.84rem; color: var(--muted); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: grid; gap: 6px; font-size: 0.85rem; color: var(--muted); }
-    .hist-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;
-    }
-    .tag-in { color: #86efac; font-weight: 700; }
-    .tag-out { color: #fca5a5; font-weight: 700; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .hist { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.86rem; }
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; display: grid;
-      grid-template-columns: repeat(3, 1fr); background: var(--card); border-top: 1px solid var(--border);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--surface); border-top: 1px solid var(--line);
     }
-    nav button { border: none; border-radius: 0; background: transparent; padding: 14px 6px; color: var(--muted); }
-    nav button.active { color: var(--accent); border-top: 2px solid var(--accent); background: rgba(56, 189, 248, 0.08); }
+    nav button { border: none; border-radius: 0; background: transparent; color: var(--muted); padding: 14px 6px; }
+    nav button.active { color: var(--accent); box-shadow: inset 0 2px 0 var(--accent); }
     .hidden { display: none; }
-    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.75);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+    .modal {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center; padding: 16px; background: rgba(2, 6, 23, 0.78);
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; display: grid; gap: 12px;
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 400px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px;
     }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; }
-    .modal-header h2 { margin: 0; font-size: 1.05rem; }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { margin: 0; font-size: 1rem; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Control de Bebidas</h1>
-      <p id="summaryText">Total unidades: 0</p>
+      <p id="statusText">Cargando...</p>
     </div>
-    <button type="button" class="success" id="btnOpenModal">+ Producto</button>
+    <button type="button" class="ok" id="btnOpenAdd">+ Producto</button>
   </header>
 
-  <section id="tab-stock" class="container">
-    <div class="toolbar" style="padding:0 0 12px;">
-      <input id="searchInput" type="search" placeholder="Buscar marca o tamaño..." />
-      <select id="brandFilter"><option value="">Todas las marcas</option></select>
-    </div>
-    <div id="stockList"></div>
-    <div class="actions-row">
-      <button type="button" id="btnExportCsv">Exportar CSV</button>
-      <button type="button" class="danger" id="btnResetAll">Reiniciar todo a 0</button>
-    </div>
-  </section>
-
-  <section id="tab-move" class="container hidden">
-    <form class="form-card" id="moveForm">
-      <label>Producto y tamaño <select id="moveSku" required></select></label>
-      <div class="row-2">
-        <label>Movimiento
-          <select id="moveType">
-            <option value="Ingreso">Ingreso (+)</option>
-            <option value="Salida">Salida (-)</option>
-          </select>
-        </label>
-        <label>Cantidad <input id="moveQty" type="number" min="1" value="1" required /></label>
+  <main>
+    <section id="view-stock">
+      <div class="kpis">
+        <div class="kpi"><span>Unidades</span><strong id="kpiUnits">0</strong></div>
+        <div class="kpi"><span>Variantes</span><strong id="kpiVariants">0</strong></div>
+        <div class="kpi"><span>Stock bajo</span><strong id="kpiLow">0</strong></div>
       </div>
-      <label>Observación (opcional) <input id="moveNote" type="text" placeholder="Ej. Compra proveedor" /></label>
-      <button class="primary" type="submit">Guardar movimiento</button>
-    </form>
-  </section>
-
-  <section id="tab-history" class="container hidden">
-    <div id="historyList"></div>
-  </section>
-
-  <div id="addProductModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Agregar nuevo producto</h2>
-        <button type="button" class="btn-mini" id="btnCloseModal">✕</button>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Buscar bebida o tamaño..." />
+        <select id="brandFilter"><option value="">Todas las marcas</option></select>
       </div>
-      <form id="addProductForm" class="form-card" style="border:none;padding:0;background:transparent;">
-        <label>Marca / Nombre
-          <input id="newBrand" type="text" required list="brandSuggestions" placeholder="Ej. Sprite, Guaraná" />
-          <datalist id="brandSuggestions"></datalist>
-        </label>
+      <div id="stockList"></div>
+      <div class="actions">
+        <button type="button" id="btnCsv">Exportar CSV</button>
+        <button type="button" class="danger" id="btnReset">Reiniciar</button>
+      </div>
+    </section>
+
+    <section id="view-move" class="hidden">
+      <form class="panel" id="moveForm">
+        <label>Producto y tamaño <select id="moveSelect" required></select></label>
         <div class="row-2">
-          <label>Tamaño <input id="newSize" type="text" required placeholder="Ej. 1 L, 600 ml" /></label>
-          <label>Stock inicial <input id="newStock" type="number" min="0" value="0" required /></label>
+          <label>Tipo
+            <select id="moveType">
+              <option value="in">Ingreso (+)</option>
+              <option value="out">Salida (-)</option>
+            </select>
+          </label>
+          <label>Cantidad <input id="moveQty" type="number" min="1" value="1" required /></label>
         </div>
-        <div class="modal-actions">
-          <button type="button" id="btnCancelModal">Cancelar</button>
-          <button type="submit" class="success">Guardar producto</button>
+        <label>Nota <input id="moveNote" type="text" placeholder="Ej. Proveedor, turno noche" /></label>
+        <button type="submit" class="accent">Guardar movimiento</button>
+      </form>
+    </section>
+
+    <section id="view-history" class="hidden">
+      <div id="historyList"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="addModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Nuevo producto</h2>
+        <button type="button" id="btnCloseAdd">✕</button>
+      </div>
+      <form id="addForm" class="panel" style="border:none;padding:0;background:transparent;">
+        <label>Marca / Nombre <input id="addBrand" type="text" required placeholder="Ej. Sprite, Guaraná" /></label>
+        <label>Tamaño <input id="addSize" type="text" required placeholder="Ej. 1 L, 600 ml, 3 L" /></label>
+        <div class="row-2">
+          <label>Stock inicial <input id="addStock" type="number" min="0" value="0" required /></label>
+          <label>Alerta mínimo <input id="addMin" type="number" min="0" value="5" required /></label>
+        </div>
+        <div class="actions" style="justify-content:flex-end;">
+          <button type="button" id="btnCancelAdd">Cancelar</button>
+          <button type="submit" class="ok">Guardar</button>
         </div>
       </form>
     </div>
   </div>
 
   <nav>
-    <button type="button" id="nav-stock" class="active" data-tab="stock">Stock</button>
-    <button type="button" id="nav-move" data-tab="move">Registrar</button>
-    <button type="button" id="nav-history" data-tab="history">Historial</button>
+    <button type="button" class="active" data-view="stock">Stock</button>
+    <button type="button" data-view="move">Registrar</button>
+    <button type="button" data-view="history">Historial</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "control_bebidas_v1";
-    const CATALOG = [
+    const KEY = "control_bebidas_v1";
+    const SEED = [
       ["Inca Kola", "1/2 L"], ["Inca Kola", "1 L"], ["Inca Kola", "1 1/2 L"], ["Inca Kola", "2 L"], ["Inca Kola", "3 L"],
       ["Coca-Cola", "1/2 L"], ["Coca-Cola", "1 L"], ["Coca-Cola", "1 1/2 L"], ["Coca-Cola", "2 L"], ["Coca-Cola", "3 L"],
       ["Fanta", "1/2 L"], ["Fanta", "1 L"], ["Fanta", "1 1/2 L"], ["Fanta", "2 L"], ["Fanta", "3 L"],
@@ -163,254 +167,179 @@
       ["Agua San Luis", "1/2 L"], ["Agua San Luis", "1 L"], ["Agua San Luis", "1 1/2 L"], ["Agua San Luis", "2 L"], ["Agua San Luis", "3 L"]
     ];
 
-    function defaultState() {
-      const stock = {};
-      CATALOG.forEach(([b, s]) => { stock[`${b} | ${s}`] = 0; });
-      return { stock, history: [], customCatalog: [] };
-    }
-
-    function getFullCatalog(customCatalog = []) {
-      const seen = new Set();
-      const out = [];
-      [...CATALOG, ...(Array.isArray(customCatalog) ? customCatalog : [])].forEach(([b, s]) => {
-        const brand = String(b || "").trim();
-        const size = String(s || "").trim();
-        if (!brand || !size) return;
-        const key = `${brand} | ${size}`.toLowerCase();
-        if (!seen.has(key)) { seen.add(key); out.push([brand, size]); }
-      });
-      return out;
-    }
+    const makeSeedProducts = () => SEED.map(([brand, size], i) => ({
+      id: `${brand}-${size}-${i}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      brand, size, stock: 0, minStock: 5
+    }));
 
     function loadState() {
-      const base = defaultState();
+      const fallback = { products: makeSeedProducts(), history: [] };
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return base;
-        const parsed = JSON.parse(raw);
-        const customCatalog = Array.isArray(parsed.customCatalog) ? parsed.customCatalog : [];
-        const stock = { ...base.stock };
-        getFullCatalog(customCatalog).forEach(([b, s]) => {
-          const k = `${b} | ${s}`;
-          if (!(k in stock)) stock[k] = 0;
-        });
-        if (parsed.stock && typeof parsed.stock === "object") {
-          Object.entries(parsed.stock).forEach(([k, v]) => {
-            stock[k] = Math.max(0, Number(v) || 0);
-          });
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (!raw) return fallback;
+        if (Array.isArray(raw.products) && raw.products.length) {
+          return { products: raw.products, history: Array.isArray(raw.history) ? raw.history : [] };
         }
-        return {
-          stock,
-          history: Array.isArray(parsed.history) ? parsed.history : [],
-          customCatalog
-        };
+        if (raw.stock && typeof raw.stock === "object") {
+          const products = makeSeedProducts().map(p => ({
+            ...p,
+            stock: Math.max(0, Number(raw.stock[`${p.brand} | ${p.size}`] ?? 0) || 0)
+          }));
+          return { products, history: Array.isArray(raw.history) ? raw.history : [] };
+        }
+        return fallback;
       } catch {
-        return base;
+        return fallback;
       }
     }
 
     let state = loadState();
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-      updateSummary();
-    }
-
-    function updateSummary() {
-      const total = Object.values(state.stock).reduce((a, b) => a + Number(b || 0), 0);
-      document.getElementById("summaryText").textContent = `Total unidades: ${total} · Movimientos: ${state.history.length}`;
-    }
-
-    function initSelectors() {
-      const full = getFullCatalog(state.customCatalog);
-      const brands = [...new Set(full.map(([b]) => b))];
-
-      const brandFilter = document.getElementById("brandFilter");
-      const prevBrand = brandFilter.value;
-      brandFilter.innerHTML = '<option value="">Todas las marcas</option>' +
-        brands.map(b => `<option value="${b.replace(/"/g, "&quot;")}">${b}</option>`).join("");
-      if (brands.includes(prevBrand)) brandFilter.value = prevBrand;
-
-      document.getElementById("brandSuggestions").innerHTML =
-        brands.map(b => `<option value="${b.replace(/"/g, "&quot;")}"></option>`).join("");
-
-      const moveSku = document.getElementById("moveSku");
-      const prevSku = moveSku.value;
-      moveSku.innerHTML = full.map(([b, s]) => {
-        const key = `${b} | ${s}`;
-        return `<option value="${key.replace(/"/g, "&quot;")}">${b} — ${s}</option>`;
-      }).join("");
-      if (prevSku && full.some(([b, s]) => `${b} | ${s}` === prevSku)) moveSku.value = prevSku;
-    }
-
-    function quickAdjust(key, delta, note) {
-      const current = Number(state.stock[key] || 0);
-      if (delta < 0 && current === 0) return alert("El stock ya está en 0.");
-      const next = Math.max(0, current + delta);
-      state.stock[key] = next;
+    function changeStock(id, delta, note = "") {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const next = Math.max(0, Number(p.stock || 0) + delta);
+      if (delta < 0 && p.stock === 0) return alert("El stock ya está en 0.");
+      const real = next - p.stock;
+      p.stock = next;
       state.history.unshift({
         date: new Date().toLocaleString("es-PE"),
-        sku: key,
-        type: delta >= 0 ? "Ingreso" : "Salida",
-        qty: Math.abs(delta),
-        note: note || (delta >= 0 ? "Ajuste rápido +" : "Ajuste rápido -")
+        label: `${p.brand} ${p.size}`,
+        delta: real >= 0 ? `+${real}` : `${real}`,
+        note
       });
-      saveState();
-      renderStock();
-      renderHistory();
+      state.history = state.history.slice(0, 200);
+      save();
+      render();
     }
 
-    function renderStock() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    function renderSelectors() {
+      const brands = [...new Set(state.products.map(p => p.brand))];
+      const bf = document.getElementById("brandFilter");
+      const prevBrand = bf.value;
+      bf.innerHTML = `<option value="">Todas las marcas</option>` + brands.map(b => `<option>${b}</option>`).join("");
+      if (brands.includes(prevBrand)) bf.value = prevBrand;
+
+      const ms = document.getElementById("moveSelect");
+      const prevId = ms.value;
+      ms.innerHTML = state.products.map(p => `<option value="${p.id}">${p.brand} — ${p.size} (${p.stock})</option>`).join("");
+      if (state.products.some(p => p.id === prevId)) ms.value = prevId;
+    }
+
+    function render() {
+      renderSelectors();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const brand = document.getElementById("brandFilter").value;
       const list = document.getElementById("stockList");
       list.innerHTML = "";
 
-      getFullCatalog(state.customCatalog).forEach(([b, size]) => {
-        if (brand && b !== brand) return;
-        const key = `${b} | ${size}`;
-        if (q && !key.toLowerCase().includes(q)) return;
+      const filtered = state.products.filter(p =>
+        (!brand || p.brand === brand) &&
+        (!q || `${p.brand} ${p.size}`.toLowerCase().includes(q))
+      );
 
-        const qty = Number(state.stock[key] || 0);
-        const cls = qty <= 0 ? "s-bad" : qty <= 5 ? "s-warn" : "s-ok";
-
-        const div = document.createElement("div");
-        div.className = "item";
-
-        const info = document.createElement("div");
-        info.innerHTML = `<div class="item-name">${b}</div><div class="item-sub">Tamaño: ${size}</div>`;
-
-        const controls = document.createElement("div");
-        controls.className = "controls";
-
-        const btnMinus = document.createElement("button");
-        btnMinus.type = "button";
-        btnMinus.className = "btn-mini";
-        btnMinus.textContent = "-";
-        btnMinus.addEventListener("click", () => quickAdjust(key, -1));
-
-        const badge = document.createElement("span");
-        badge.className = `stock-badge ${cls}`;
-        badge.textContent = String(qty);
-
-        const btnPlus = document.createElement("button");
-        btnPlus.type = "button";
-        btnPlus.className = "btn-mini";
-        btnPlus.textContent = "+";
-        btnPlus.addEventListener("click", () => quickAdjust(key, 1));
-
-        controls.append(btnMinus, badge, btnPlus);
-        div.append(info, controls);
-        list.appendChild(div);
+      filtered.forEach(p => {
+        const cls = p.stock <= 0 ? "b-bad" : p.stock <= p.minStock ? "b-warn" : "b-ok";
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-title">${p.brand} · ${p.size}</div>
+            <div class="card-sub">Mínimo: ${p.minStock}</div>
+          </div>
+          <div class="controls">
+            <button type="button" data-d="-1">-</button>
+            <span class="badge ${cls}">${p.stock}</span>
+            <button type="button" data-d="1">+</button>
+          </div>`;
+        card.querySelectorAll("button").forEach(btn =>
+          btn.addEventListener("click", () => changeStock(p.id, Number(btn.dataset.d), "Ajuste rápido"))
+        );
+        list.appendChild(card);
       });
+
+      const units = state.products.reduce((s, p) => s + Number(p.stock || 0), 0);
+      const low = state.products.filter(p => Number(p.stock || 0) <= Number(p.minStock || 0)).length;
+      document.getElementById("kpiUnits").textContent = units;
+      document.getElementById("kpiVariants").textContent = state.products.length;
+      document.getElementById("kpiLow").textContent = low;
+      document.getElementById("statusText").textContent = `Total: ${units} u. · Movimientos: ${state.history.length}`;
+
+      const hList = document.getElementById("historyList");
+      hList.innerHTML = state.history.length
+        ? state.history.map(h => `<div class="hist"><strong>${h.label}</strong> · ${h.delta}<div class="card-sub">${h.date}${h.note ? " · " + h.note : ""}</div></div>`).join("")
+        : `<p class="card-sub">Sin movimientos todavía.</p>`;
     }
 
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-      if (!state.history.length) {
-        list.innerHTML = '<p style="color:var(--muted)">Sin movimientos registrados todavía.</p>';
-        return;
-      }
-      list.innerHTML = state.history.map(h => `
-        <div class="hist-item">
-          <div><span class="${h.type === "Ingreso" ? "tag-in" : "tag-out"}">${h.type} ${h.qty}</span> · <strong>${h.sku}</strong></div>
-          <div class="item-sub">${h.date}${h.note ? " · " + h.note : ""}</div>
-        </div>
-      `).join("");
-    }
-
-    function switchTab(name) {
-      ["stock", "move", "history"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
-        document.getElementById(`nav-${t}`).classList.toggle("active", t === name);
-      });
-    }
-
-    document.getElementById("btnOpenModal").addEventListener("click", () => {
-      document.getElementById("addProductForm").reset();
-      document.getElementById("newStock").value = 0;
-      document.getElementById("addProductModal").classList.add("open");
-      document.getElementById("newBrand").focus();
+    const modal = document.getElementById("addModal");
+    const closeModal = () => modal.classList.remove("open");
+    document.getElementById("btnOpenAdd").addEventListener("click", () => {
+      document.getElementById("addForm").reset();
+      document.getElementById("addMin").value = 5;
+      modal.classList.add("open");
+      document.getElementById("addBrand").focus();
     });
+    document.getElementById("btnCloseAdd").addEventListener("click", closeModal);
+    document.getElementById("btnCancelAdd").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 
-    const closeModal = () => document.getElementById("addProductModal").classList.remove("open");
-    document.getElementById("btnCloseModal").addEventListener("click", closeModal);
-    document.getElementById("btnCancelModal").addEventListener("click", closeModal);
-    document.getElementById("addProductModal").addEventListener("click", e => {
-      if (e.target.id === "addProductModal") closeModal();
-    });
-
-    document.getElementById("addProductForm").addEventListener("submit", e => {
+    document.getElementById("addForm").addEventListener("submit", e => {
       e.preventDefault();
-      const brand = document.getElementById("newBrand").value.trim();
-      const size = document.getElementById("newSize").value.trim();
-      const initialStock = Math.max(0, parseInt(document.getElementById("newStock").value, 10) || 0);
+      const brand = document.getElementById("addBrand").value.trim();
+      const size = document.getElementById("addSize").value.trim();
+      const stock = Math.max(0, Number(document.getElementById("addStock").value) || 0);
+      const minStock = Math.max(0, Number(document.getElementById("addMin").value) || 0);
       if (!brand || !size) return;
 
-      const key = `${brand} | ${size}`;
-      const exists = getFullCatalog(state.customCatalog).some(([b, s]) => `${b} | ${s}`.toLowerCase() === key.toLowerCase());
-      if (exists) return alert("Ese producto y tamaño ya existen.");
+      const dup = state.products.some(p => p.brand.toLowerCase() === brand.toLowerCase() && p.size.toLowerCase() === size.toLowerCase());
+      if (dup) return alert("Ese producto y tamaño ya existen.");
 
-      state.customCatalog.push([brand, size]);
-      state.stock[key] = initialStock;
-      state.history.unshift({
-        date: new Date().toLocaleString("es-PE"),
-        sku: key, type: "Ingreso", qty: initialStock, note: "Nuevo producto agregado"
-      });
-      saveState();
-      initSelectors();
-      document.getElementById("brandFilter").value = brand;
-      document.getElementById("moveSku").value = key;
-      renderStock();
-      renderHistory();
+      state.products.push({ id: `custom-${Date.now()}`, brand, size, stock, minStock });
+      state.history.unshift({ date: new Date().toLocaleString("es-PE"), label: `${brand} ${size}`, delta: `Stock ${stock}`, note: "Nuevo producto" });
+      save();
       closeModal();
-      switchTab("stock");
+      render();
     });
 
     document.getElementById("moveForm").addEventListener("submit", e => {
       e.preventDefault();
-      const key = document.getElementById("moveSku").value;
-      const type = document.getElementById("moveType").value;
-      const qty = Math.max(1, parseInt(document.getElementById("moveQty").value, 10) || 1);
+      const id = document.getElementById("moveSelect").value;
+      const qty = Math.max(1, Number(document.getElementById("moveQty").value) || 1);
+      const delta = document.getElementById("moveType").value === "in" ? qty : -qty;
       const note = document.getElementById("moveNote").value.trim();
-      quickAdjust(key, type === "Ingreso" ? qty : -qty, note);
+      changeStock(id, delta, note || "Registro manual");
+      e.target.reset();
       document.getElementById("moveQty").value = 1;
-      document.getElementById("moveNote").value = "";
-      switchTab("stock");
+      document.querySelector('nav button[data-view="stock"]').click();
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderStock);
-    document.getElementById("brandFilter").addEventListener("change", renderStock);
-    document.querySelectorAll("nav button").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll("nav button").forEach(btn => btn.addEventListener("click", () => {
+      const v = btn.dataset.view;
+      ["stock", "move", "history"].forEach(id => document.getElementById(`view-${id}`).classList.toggle("hidden", id !== v));
+      document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b === btn));
+    }));
 
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      const rows = [["Producto", "Tamano", "Stock_Actual"]];
-      getFullCatalog(state.customCatalog).forEach(([b, s]) => rows.push([b, s, state.stock[`${b} | ${s}`] || 0]));
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("brandFilter").addEventListener("change", render);
+
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      const rows = [["Marca", "Tamano", "Stock", "Minimo"], ...state.products.map(p => [p.brand, p.size, p.stock, p.minStock])];
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = "control_bebidas.csv"; a.click();
-      URL.revokeObjectURL(url);
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "control_bebidas.csv";
+      a.click();
     });
 
-    document.getElementById("btnResetAll").addEventListener("click", () => {
-      if (!confirm("¿Reiniciar todo el stock y el historial a 0?")) return;
-      const customCatalog = [...state.customCatalog];
-      state = defaultState();
-      state.customCatalog = customCatalog;
-      getFullCatalog(customCatalog).forEach(([b, s]) => { state.stock[`${b} | ${s}`] = 0; });
-      saveState();
-      renderStock();
-      renderHistory();
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (!confirm("¿Restaurar el catálogo inicial y borrar el historial?")) return;
+      state = { products: makeSeedProducts(), history: [] };
+      save();
+      render();
     });
 
-    initSelectors();
-    updateSummary();
-    renderStock();
-    renderHistory();
+    render();
   </script>
 </body>
 </html>
